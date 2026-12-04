@@ -1,3 +1,129 @@
+apt (3.3.8) unstable; urgency=medium
+
+  [ ferreo ]
+  * Cherry picked from PikaOS
+    - Let download verification compute only the strongest hash we trust
+    - Let store, and sqv methods run in parallel
+    - Hoist per-stanza constants out of the cache generation loop
+    - Notice deb822 .sources files when timestamping the source list
+    - Memoise the "does this version satisfy this dependency" question
+    - Ask the resolver for the SRV records of a host only once
+
+  [ Julian Andres Klode ]
+  * apt-get(8): Document that update always regenerates the cache
+  * apt-transport-http(1): Document SRV record support
+  * hashes: Add FIXME about HashStringList size-only matches
+
+ -- Julian Andres Klode <jak@debian.org>  Mon, 16 Nov 2026 22:15:21 +0100
+
+apt (3.3.7) unstable; urgency=medium
+
+  * autopkgtest: disable property-based tests
+
+ -- Julian Andres Klode <jak@debian.org>  Fri, 06 Nov 2026 11:57:29 +0100
+
+apt (3.3.6) unstable; urgency=medium
+
+  [ Julian Andres Klode ]
+  * SECURITY UPDATE: Download verification bypass
+    - methods/*.cc: Open target files exclusively
+    - CVE-2026-109518
+  * Out of bounds accesses
+    - debDebFileParser: reject .deb without a Version field
+    - solver: Ensure workLess is a strict weak ordering
+  * Performance evaluation tooling
+    - perf: scale multiplexed hardware counters
+    - perf: set CLOEXEC on perf and output file descriptors
+    - perf: make PerformanceContext non-copyable
+    - perf: clean up includes, member initialization, and stub signature
+  * Additional unit tests and property-based tests using Hegel
+    - test: Add Hegel property-based testing support
+    - test: Hegel tests for Debian version comparison
+    - test: Additional tag file parser unit tests
+    - test: Hegel round-trip property tests for string utilities
+    - test: Hegel and more unit tests for the solver
+    - test: Add ParseQuoteWord and Base64 whitespace unit tests
+
+  [ Andriy Pysyk ]
+  * Update Ukrainian translation for APT 3.3.5
+
+ -- Julian Andres Klode <juliank@ubuntu.com>  Wed, 04 Nov 2026 13:07:30 +0100
+
+apt (3.3.5) unstable; urgency=medium
+
+  [ Johan Walles ]
+  * debian: Match AC adapters by type, not by name
+
+  [ Gianpiero Carpinelli ]
+  * test: Skip the cachedb SHA3 migration test on big-endian hosts
+
+  [ Julian Andres Klode ]
+  * Deprecate fingerprints in Signed-By (Closes: #1151505)
+  * Remove support for Signed-By specified inside a Release file
+  * Build system improvements
+    - Bump cmake_minimum_required to 4.2
+    - apt-private: Move JsonWriter into private-json-writer.h
+    - apt-pkg: Build sources in an apt-pkg-object OBJECT library
+    - apt-private: Build sources in an apt-private-object OBJECT library
+    - test/libapt: Link against the apt-pkg/apt-private object libraries
+    - apt-pkg: Only replace generated tagfile-keys files if changed
+    - pkg-config-test: Simplify private header exclusion
+    - test: fix systemd-coredump integration
+    - move abicheck tools to tools/
+  * Performance logging tooling
+    - Fix uninitialized values logged for failed counters
+    - Add stalled cycle, dTLB, fault and scheduling counters
+    - Add tools/perf-eval.py to evaluate performance logs
+  * Solver improvements
+    - Unprotected removals are no longer protected, removing hopefully
+      the last API disagreement.
+    - The SAT solver core has been extracted into its own
+    - Performance improvements: 10-20% faster, 65% fewer page faults
+  * Update symbols
+
+  [ Zara Grigoryan ]
+  * deblistparser: bound build-profile restriction parsing
+
+  [ Daniel Kahn Gillmor ]
+  * Clean up some confused vocabulary about GPG and OpenPGP
+
+  [ Andriy Pysyk ]
+  * Update Ukrainian translation for APT 3.3.4
+
+ -- Julian Andres Klode <jak@debian.org>  Tue, 27 Oct 2026 23:17:38 +0100
+
+apt (3.3.4) unstable; urgency=medium
+
+  [ Américo Monteiro ]
+  * Portuguese manpages translation update (Closes: #1144491)
+
+  [ Zara Grigoryan ]
+  * cmdline: add help for remaining apt commands
+  * apt: Generate bash completions from declarative parser
+  * cmdline: name option groups in help output
+
+  [ Julian Andres Klode ]
+  * Add a SECURITY.md
+
+  [ Aindriú Mac Giolla Eoin ]
+  * Updated Irish translation based on Release 3.3.3
+
+  [ Gianpiero Carpinelli ]
+  * Fix Sources checksums when MD5 is disabled
+  * Hand out only the requested hashes from the cache
+  * Add SHA3-256 and SHA3-512 to the hash library
+  * Hash hardening:
+    - Reject downloads whose hash cannot be computed
+    - Report OpenSSL failures while hashing
+   * Hash refactoring
+    - Replace GetHashForFile's if-chain with a loop
+    - Define the supported hash algorithms once
+
+  [ Daniel Danner ]
+  * Remove mention of GitHub mirror from README.md
+
+ -- Julian Andres Klode <jak@debian.org>  Mon, 19 Oct 2026 20:36:08 +0200
+
 apt (3.3.3) unstable; urgency=medium
 
   This release introduces initial interactive help output for apt(8)

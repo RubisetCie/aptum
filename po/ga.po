@@ -1,12 +1,19 @@
-#  <>, YEAR-2025.
+# Irish translation of apt.
+# Advanced Package Transfer - APT message translation catalog
+#
+# Licensing is complex as the msgid come from several files, please see
+# the individual files for licensing information.
+#
+# This file is distributed under the same license as the apt package.
+# Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>, 2025, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: apt 3.1.4\n"
 "Report-Msgid-Bugs-To: APT Development Team <deity@lists.debian.org>\n"
-"POT-Creation-Date: 2026-08-14 14:52+0000\n"
-"PO-Revision-Date: 2025-12-27 12:56+0000\n"
-"Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@gmail.com>\n"
+"POT-Creation-Date: 2026-11-04 12:14+0000\n"
+"PO-Revision-Date: 2026-08-23 13:47+0100\n"
+"Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish\n"
 "Language: ga\n"
 "MIME-Version: 1.0\n"
@@ -14,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : "
 "4;\n"
-"X-Generator: Gtranslator 49.0\n"
+"X-Generator: Poedit 3.9\n"
 
 #: apt-pkg/acquire-item.cc
 msgid ""
@@ -119,26 +126,21 @@ msgstr ""
 "teastáil ón líonra?)"
 
 #: apt-pkg/acquire-item.cc
-#, fuzzy, c-format
-#| msgid ""
-#| "An error occurred during the signature verification. The repository is "
-#| "not updated and the previous index files will be used. OpenPGP signature "
-#| "verification failed: %s: %s"
+#, c-format
 msgid ""
 "An error occurred during the signature verification. The repository is not "
 "updated and the previous index files will be used. Signature verification "
 "failed: %s: %s"
 msgstr ""
-"Tharla earráid le linn an fhíoraithe sínithe. Ní dhéantar an stór a "
-"nuashonrú agus úsáidfear na comhaid innéacs roimhe seo. Theip ar fhíorú "
-"sínithe OpenPGP: %s: %s"
+"Tharla earráid le linn fhíorú an tsínithe. Níl an stórlann nuashonraithe "
+"agus úsáidfear na comhaid innéacs roimhe seo. Theip ar fhíorú an tsínithe: "
+"%s: %s"
 
 #. Invalid signature file, reject (LP: #346386) (Closes: #627642)
 #: apt-pkg/acquire-item.cc
-#, fuzzy, c-format
-#| msgid "OpenPGP signature verification failed: %s: %s"
+#, c-format
 msgid "Signature verification failed: %s: %s"
-msgstr "Theip ar fhíorú sínithe OpenPGP: %s: %s"
+msgstr "Theip ar fhíorú sínithe: %s: %s"
 
 #: apt-pkg/acquire-item.cc
 #, c-format
@@ -891,6 +893,12 @@ msgstr "Ní féidir %s a mkstemp"
 msgid "Unable to write to %s"
 msgstr "Ní féidir scríobh chuig %s"
 
+#: apt-pkg/contrib/hashes.cc
+#, fuzzy, c-format
+#| msgid "Could not parse file: %s"
+msgid "Computing the %s hash failed: %s"
+msgstr "Níorbh fhéidir an comhad a pharsáil: %s"
+
 #: apt-pkg/contrib/mmap.cc
 msgid "Can't mmap an empty file"
 msgstr "Ní féidir comhad folamh a mmap"
@@ -1033,6 +1041,12 @@ msgstr "Comhad rialaithe neamh-pharsáilte"
 msgid "Could not read meta data from %s"
 msgstr "Níorbh fhéidir meiteashonraí a léamh ó %s"
 
+#: apt-pkg/deb/deblistparser.cc
+#, fuzzy, c-format
+#| msgid "Allow changes to Version field"
+msgid "Package %s has no Version field"
+msgstr "Ceadaigh athruithe ar an réimse Leagan"
+
 #. TRANSLATOR: an identifier like Packages; Releasefile key indicating
 #. a file like main/binary-amd64/Packages; another identifier like Contents;
 #. filename and linenumber of the sources.list entry currently parsed
@@ -1076,6 +1090,12 @@ msgstr ""
 #: apt-pkg/deb/debmetaindex.cc
 #, c-format
 msgid "Invalid '%s' entry in Release file %s"
+msgstr "Iontráil '%s' neamhbhailí i gcomhad Scaoilte %s"
+
+#: apt-pkg/deb/debmetaindex.cc
+#, fuzzy, c-format
+#| msgid "Invalid '%s' entry in Release file %s"
+msgid "Ignoring '%s' entry in Release file %s (no longer supported)"
 msgstr "Iontráil '%s' neamhbhailí i gcomhad Scaoilte %s"
 
 #. TRANSLATOR: The first is an option name from sources.list manpage, the other two URI and Suite
@@ -1859,538 +1879,615 @@ msgid "Note, selecting '%s' instead of '%s'\n"
 msgstr "Tabhair faoi deara, roghnú '%s' in ionad '%s'\n"
 
 #: apt-private/private-cmndline.cc
-msgid "Show this help message"
-msgstr ""
+#, fuzzy
+#| msgid "Common options:"
+msgid "Global options:"
+msgstr "Roghanna coitianta:"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid " [Not candidate version]"
+msgid "Show this help message"
+msgstr "Taispeáin an teachtaireacht chabhrach seo"
+
+#: apt-private/private-cmndline.cc
 msgid "Show the version"
-msgstr " [Ní leagan iarrthóra]"
+msgstr "Taispeáin an leagan"
 
 #: apt-private/private-cmndline.cc
 msgid "Enable color output"
-msgstr ""
+msgstr "Cumasaigh aschur datha"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Reading state information"
 msgid "Output less information"
-msgstr "Faisnéis stáit a léamh"
+msgstr "Aschur níos lú faisnéise"
 
 #: apt-private/private-cmndline.cc
 msgid "Audit output"
-msgstr ""
+msgstr "Aschur iniúchta"
 
 #: apt-private/private-cmndline.cc
 msgid "Set CLI version"
-msgstr ""
+msgstr "Socraigh leagan CLI"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "Print the list of manually installed packages"
+#| msgid "Options:"
+msgid "List options:"
+msgstr "Roghanna:"
+
+#: apt-private/private-cmndline.cc
 msgid "Print only installed packages"
-msgstr "Priontáil an liosta de na pacáistí atá suiteáilte de láimh"
+msgstr "Priontáil pacáistí suiteáilte amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "reinstall packages"
 msgid "Print only upgradeable packages"
-msgstr "athshuiteáil pacáistí"
+msgstr "Priontáil pacáistí in-uasghrádaithe amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Print the list of manually installed packages"
 msgid "Print only manually installed packages"
-msgstr "Priontáil an liosta de na pacáistí atá suiteáilte de láimh"
+msgstr "Priontáil pacáistí atá suiteáilte de láimh amháin"
 
 #: apt-private/private-cmndline.cc
 msgid "Include summary"
-msgstr ""
+msgstr "Cuir achoimre san áireamh"
 
 #: apt-private/private-cmndline.cc
 msgid "Show all versions"
-msgstr ""
+msgstr "Taispeáin na leaganacha uile"
 
 #: apt-private/private-cmndline.cc
 msgid "Set the target release"
-msgstr ""
+msgstr "Socraigh an scaoileadh sprice"
 
 #: apt-private/private-cmndline.cc
 msgid "Snapshot to use"
-msgstr ""
+msgstr "Roghbhlúire le húsáid"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "Show source records"
+#| msgid "Common options:"
+msgid "Package information options:"
+msgstr "Roghanna coitianta:"
+
+#: apt-private/private-cmndline.cc
 msgid "Show the full record"
-msgstr "Taispeáin taifid foinse"
+msgstr "Taispeáin an taifead iomlán"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "show the active configuration setting"
+msgid "Source configuration options:"
+msgstr "taispeáin an suíomh cumraíochta gníomhach"
 
 #: apt-private/private-cmndline.cc
 msgid "Configure an ephemeral source file"
-msgstr ""
+msgstr "Cumraigh comhad foinse neamhbhuan"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "Solving dependencies"
+#| msgid "Dependency generation"
+msgid "Dependency options:"
+msgstr "Gineadh spleáchais"
+
+#: apt-private/private-cmndline.cc
 msgid "Print only important dependencies"
-msgstr "Ag réiteach spleáchais"
+msgstr "Priontáil spleáchais thábhachtacha amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Installing dependencies:"
 msgid "Print only installed dependencies"
-msgstr "Ag suiteáil spleáchais:"
+msgstr "Priontáil spleáchais suiteáilte amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "PreDepends"
 msgid "Print Pre-Depends"
-msgstr "Réamh-spleáchais"
+msgstr "Réamh-spleáchais Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "PreDepends"
 msgid "Print Depends"
-msgstr "Réamh-spleáchais"
+msgstr "Braitheann Priontáil"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Recommends"
 msgid "Print Recommends"
-msgstr "Molann"
+msgstr "Moltaí Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Suggests"
 msgid "Print Suggests"
-msgstr "Molann"
+msgstr "Molann Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Replaces"
 msgid "Print Replaces"
-msgstr "Athsholáthraíonn"
+msgstr "Athsholáthair Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Breaks"
 msgid "Print Breaks"
-msgstr "Briseann"
+msgstr "Briseadh Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Conflicts"
 msgid "Print Conflicts"
-msgstr "Coimhlintí"
+msgstr "Coimhlintí Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Enhances"
 msgid "Print Enhances"
-msgstr "Feabhsaíonn"
+msgstr "Feabhsuithe Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Solving dependencies"
 msgid "Print dependencies recursively"
-msgstr "Ag réiteach spleáchais"
+msgstr "Priontáil spleáchais go hathchúrsach"
+
+#: apt-private/private-cmndline.cc
+msgid "Print implicit dependencies"
+msgstr "Priontáil spleáchais intuigthe"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "Installing dependencies:"
-msgid "Print implicit dependencies"
-msgstr "Ag suiteáil spleáchais:"
+#| msgid "Options:"
+msgid "Search options:"
+msgstr "Roghanna:"
 
 #: apt-private/private-cmndline.cc
 msgid "Only search names"
-msgstr ""
+msgstr "Cuardaigh ainmneacha amháin"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "The following packages have unmet dependencies:"
+#| msgid "Package files:"
+msgid "Package name options:"
+msgstr "Comhaid Pacáiste:"
+
+#: apt-private/private-cmndline.cc
 msgid "Show virtual packages and missing dependencies"
-msgstr "Tá spleáchais neamhchomhlíonta ag na pacáistí seo a leanas:"
-
-#: apt-private/private-cmndline.cc
-msgid "Only query source package names"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Generate the cache"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Set the location of the pkgcache.bin"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Set the location of the srcpkgcache.bin"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Auto detect the CD"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Using CD-ROM mount point %s\n"
-msgid "CD mount point"
-msgstr "Ag baint úsáide as pointe gléasta CD-ROM %s\n"
-
-#: apt-private/private-cmndline.cc
-msgid "Rename the CD"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Do not mount automatically"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Do a fast operation"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Just print, do not act"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Be thorough"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Run solver as the specified user"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Include empty values in output"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Output format (shell, ...)"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Temporary directory for extracted templates"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Generate MD5 checksums"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Generate SHA1 checksums"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Generate SHA256 checksums"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Generate SHA512 checksums"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Cache database"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Failed to read the override file %s"
-msgid "Source override file"
-msgstr "Theip ar an comhad aisírithe %s a léamh"
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Problem unlinking the file %s"
-msgid "Enable delinking of files"
-msgstr "Fadhb a dhínascadh an comhad %s"
-
-#: apt-private/private-cmndline.cc
-msgid "Make cache read-only"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Error writing header to contents file"
-msgid "Generate the contents file"
-msgstr "Earráid ag scríobh ceanntásc chuig comhad"
-
-#: apt-private/private-cmndline.cc
-msgid "Only accept files for the given architecture"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "show package details"
-msgid "Sort source package files"
-msgstr "taispeáin sonraí pacáiste"
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Unknown compression algorithm '%s'"
-msgid "Set compression algorithm"
-msgstr "Algartam comhbhrúite anaithnid '%s'"
-
-#: apt-private/private-cmndline.cc
-msgid "Read/write states from the given file"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Verbose output"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Automatic yes to prompts"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Automatic no to prompts"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "No action; perform a simulation"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-msgid "Show user-friendly progress information"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Solving dependencies"
-msgid "Fix broken dependencies"
-msgstr "Ag réiteach spleáchais"
-
-#: apt-private/private-cmndline.cc
-msgid "Use purge instead of remove"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Show reverse dependency information for a package"
-msgid "Show verbose version information"
-msgstr "Taispeáin faisnéis spleáchais droim ar ais le haghaidh pacáiste"
-
-#: apt-private/private-cmndline.cc
-msgid "Show list columns"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Remove automatically all unused packages"
-msgid "Remove automatically installed packages no longer needed"
-msgstr "Bain go huathoibríoch gach pacáiste"
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "reinstall packages"
-msgid "Reinstall packages"
-msgstr "athshuiteáil pacáistí"
+msgstr "Taispeáin pacáistí fíorúla agus spleáchais atá ar iarraidh"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
 #| msgid "Satisfy dependency strings"
-msgid "Set the dependency solver"
+msgid "Unmet dependency options:"
 msgstr "Sásaigh teaghráin spleáchais"
 
 #: apt-private/private-cmndline.cc
-msgid "Apply strict pinning"
+#, fuzzy
+#| msgid "Sort source package files"
+msgid "Source package options:"
+msgstr "Sórtáil comhaid phacáiste foinse"
+
+#: apt-private/private-cmndline.cc
+msgid "Only query source package names"
+msgstr "Iarratas a dhéanamh ar ainmneacha na bpacáistí foinse amháin"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Common options:"
+msgid "Cache options:"
+msgstr "Roghanna coitianta:"
+
+#: apt-private/private-cmndline.cc
+msgid "Generate the cache"
+msgstr "Gin an taisce"
+
+#: apt-private/private-cmndline.cc
+msgid "Set the location of the pkgcache.bin"
+msgstr "Socraigh suíomh an pkgcache.bin"
+
+#: apt-private/private-cmndline.cc
+msgid "Set the location of the srcpkgcache.bin"
+msgstr "Socraigh suíomh an srcpkgcache.bin"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Options:"
+msgid "CD-ROM options:"
+msgstr "Roghanna:"
+
+#: apt-private/private-cmndline.cc
+msgid "Auto detect the CD"
+msgstr "Uath-bhrath an CD"
+
+#: apt-private/private-cmndline.cc
+msgid "CD mount point"
+msgstr "Pointe gléasta CD"
+
+#: apt-private/private-cmndline.cc
+msgid "Rename the CD"
+msgstr "Athainmnigh an CD"
+
+#: apt-private/private-cmndline.cc
+msgid "Do not mount automatically"
+msgstr "Ná gléas go huathoibríoch"
+
+#: apt-private/private-cmndline.cc
+msgid "Do a fast operation"
+msgstr "Déan oibríocht thapa"
+
+#: apt-private/private-cmndline.cc
+msgid "Just print, do not act"
+msgstr "Priontáil amháin, ná gníomhaigh"
+
+#: apt-private/private-cmndline.cc
+msgid "Be thorough"
+msgstr "Bí críochnúil"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Common options:"
+msgid "Solver options:"
+msgstr "Roghanna coitianta:"
+
+#: apt-private/private-cmndline.cc
+msgid "Run solver as the specified user"
+msgstr "Rith an réiteoir mar an t-úsáideoir sonraithe"
+
+#: apt-private/private-cmndline.cc
+msgid "Configuration output options:"
+msgstr ""
+
+#: apt-private/private-cmndline.cc
+msgid "Include empty values in output"
+msgstr "Cuir luachanna folamh san aschur"
+
+#: apt-private/private-cmndline.cc
+msgid "Output format (shell, ...)"
+msgstr "Formáid aschuir (blaosc, ...)"
+
+#: apt-private/private-cmndline.cc
+msgid "Template extraction options:"
+msgstr ""
+
+#: apt-private/private-cmndline.cc
+msgid "Temporary directory for extracted templates"
+msgstr "Eolaire sealadach le haghaidh teimpléid eastósctha"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Archive is too short"
+msgid "Archive options:"
+msgstr "Tá an chartlann ró-ghearr"
+
+#: apt-private/private-cmndline.cc
+msgid "Generate MD5 checksums"
+msgstr "Suimeanna seiceála MD5 a ghiniúint"
+
+#: apt-private/private-cmndline.cc
+msgid "Generate SHA1 checksums"
+msgstr "Suimeanna seiceála SHA1 a ghiniúint"
+
+#: apt-private/private-cmndline.cc
+msgid "Generate SHA256 checksums"
+msgstr "Gin suimeanna seiceála SHA256"
+
+#: apt-private/private-cmndline.cc
+msgid "Generate SHA512 checksums"
+msgstr "Gin suimeanna seiceála SHA512"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Generate SHA256 checksums"
+msgid "Generate SHA3-256 checksums"
+msgstr "Gin suimeanna seiceála SHA256"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Generate SHA512 checksums"
+msgid "Generate SHA3-512 checksums"
+msgstr "Gin suimeanna seiceála SHA512"
+
+#: apt-private/private-cmndline.cc
+msgid "Cache database"
+msgstr "Bunachar sonraí taisce"
+
+#: apt-private/private-cmndline.cc
+msgid "Source override file"
+msgstr "Comhad sáraithe foinse"
+
+#: apt-private/private-cmndline.cc
+msgid "Enable delinking of files"
+msgstr "Cumasaigh dínascadh comhad"
+
+#: apt-private/private-cmndline.cc
+msgid "Make cache read-only"
+msgstr "Déan taisce inléite amháin"
+
+#: apt-private/private-cmndline.cc
+msgid "Generate the contents file"
+msgstr "Gin an comhad ábhair"
+
+#: apt-private/private-cmndline.cc
+msgid "Only accept files for the given architecture"
+msgstr "Glac le comhaid don ailtireacht shonraithe amháin"
+
+#: apt-private/private-cmndline.cc
+msgid "Package sorting options:"
+msgstr ""
+
+#: apt-private/private-cmndline.cc
+msgid "Sort source package files"
+msgstr "Sórtáil comhaid phacáiste foinse"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Options:"
+msgid "Patch options:"
+msgstr "Roghanna:"
+
+#: apt-private/private-cmndline.cc
+msgid "Set compression algorithm"
+msgstr "Socraigh algartam comhbhrúite"
+
+#: apt-private/private-cmndline.cc
+msgid "File output options:"
 msgstr ""
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "Execute external planner"
+#| msgid "Package files:"
+msgid "Package state options:"
+msgstr "Comhaid Pacáiste:"
+
+#: apt-private/private-cmndline.cc
+msgid "Read/write states from the given file"
+msgstr "Léigh/scríobh stáit ón gcomhad tugtha"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Options:"
+msgid "Output options:"
+msgstr "Roghanna:"
+
+#: apt-private/private-cmndline.cc
+msgid "Verbose output"
+msgstr "Aschur focal"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Common options:"
+msgid "Prompt options:"
+msgstr "Roghanna coitianta:"
+
+#: apt-private/private-cmndline.cc
+msgid "Automatic yes to prompts"
+msgstr "Tá uathoibríoch le haghaidh leideanna"
+
+#: apt-private/private-cmndline.cc
+msgid "Automatic no to prompts"
+msgstr "Níl uathoibríoch le haghaidh leideanna"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Common options:"
+msgid "Simulation options:"
+msgstr "Roghanna coitianta:"
+
+#: apt-private/private-cmndline.cc
+msgid "No action; perform a simulation"
+msgstr "Gan aon ghníomh; déan insamhalta"
+
+#: apt-private/private-cmndline.cc
+msgid "Package management options:"
+msgstr ""
+
+#: apt-private/private-cmndline.cc
+msgid "Show user-friendly progress information"
+msgstr "Taispeáin faisnéis dul chun cinn atá furasta le húsáid"
+
+#: apt-private/private-cmndline.cc
+msgid "Fix broken dependencies"
+msgstr "Deisigh spleáchais briste"
+
+#: apt-private/private-cmndline.cc
+msgid "Use purge instead of remove"
+msgstr "Bain úsáid as purgáil in ionad bainte"
+
+#: apt-private/private-cmndline.cc
+msgid "Show verbose version information"
+msgstr "Taispeáin faisnéis leaganacha scríofa"
+
+#: apt-private/private-cmndline.cc
+msgid "Show list columns"
+msgstr "Taispeáin colúin liosta"
+
+#: apt-private/private-cmndline.cc
+msgid "Remove automatically installed packages no longer needed"
+msgstr ""
+"Bain pacáistí atá suiteáilte go huathoibríoch nach bhfuil gá leo a thuilleadh"
+
+#: apt-private/private-cmndline.cc
+msgid "Reinstall packages"
+msgstr "Athshuiteáil pacáistí"
+
+#: apt-private/private-cmndline.cc
+msgid "Set the dependency solver"
+msgstr "Socraigh an réiteoir spleáchais"
+
+#: apt-private/private-cmndline.cc
+msgid "Apply strict pinning"
+msgstr "Cuir dianphionáil i bhfeidhm"
+
+#: apt-private/private-cmndline.cc
 msgid "Set the dependency planner"
-msgstr "Pleanálaí seachtrach a chur i gcrích"
+msgstr "Socraigh an pleanálaí spleáchais"
 
 #: apt-private/private-cmndline.cc
 msgid "Add a comment to history"
-msgstr ""
+msgstr "Cuir trácht leis an stair"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Reading package lists"
 msgid "Update package lists"
-msgstr "Liostaí pacáiste a léamh"
+msgstr "Nuashonraigh liostaí pacáistí"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "The following packages have unmet dependencies:"
+#| msgid "Upgrading:"
+msgid "Upgrade options:"
+msgstr "Ag uasghrádú:"
+
+#: apt-private/private-cmndline.cc
 msgid "Allow installing new packages for upgraded dependencies"
-msgstr "Tá spleáchais neamhchomhlíonta ag na pacáistí seo a leanas:"
+msgstr "Ceadaigh pacáistí nua a shuiteáil le haghaidh spleáchais uasghrádaithe"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Options:"
+msgid "Update options:"
+msgstr "Roghanna:"
 
 #: apt-private/private-cmndline.cc
 msgid "Clean up old list files"
-msgstr ""
+msgstr "Glan suas comhaid liosta sean"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow insecure repositories"
-msgstr ""
+msgstr "Ceadaigh stórtha neamhshábháilte"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow weak repositories"
-msgstr ""
+msgstr "Ceadaigh stórtha laga"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow Release info changes"
-msgstr ""
+msgstr "Ceadaigh athruithe ar fhaisnéis scaoilte"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow changes to Origin field"
-msgstr ""
+msgstr "Ceadaigh athruithe ar an réimse Bunús"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow changes to Label field"
-msgstr ""
+msgstr "Ceadaigh athruithe ar an réimse Lipéad"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow changes to Version field"
-msgstr ""
+msgstr "Ceadaigh athruithe ar an réimse Leagan"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow changes to Codename field"
-msgstr ""
+msgstr "Ceadaigh athruithe ar an réimse Ainm Cód"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow changes to Suite field"
-msgstr ""
+msgstr "Ceadaigh athruithe ar an réimse Suite"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow changes to DefaultPin field"
-msgstr ""
+msgstr "Ceadaigh athruithe ar an réimse DefaultPin"
 
 #: apt-private/private-cmndline.cc
 msgid "Fail on the specified error"
-msgstr ""
+msgstr "Teip ar an earráid shonraithe"
 
 #: apt-private/private-cmndline.cc
 msgid "Set host architecture"
-msgstr ""
+msgstr "Socraigh ailtireacht óstach"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Remove packages"
 msgid "Compile source packages"
-msgstr "Bain pacáistí"
+msgstr "Pacáistí foinse a thiomsú"
 
 #: apt-private/private-cmndline.cc
 msgid "Set build profiles"
-msgstr ""
+msgstr "Socraigh próifílí tógála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Download Failed"
 msgid "Download only the diff"
-msgstr "Theip ar an Íoslódáil"
+msgstr "Íoslódáil an difríocht amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Download source archives"
 msgid "Download only the tar"
-msgstr "Íoslódáil cartlanna foinse"
+msgstr "Íoslódáil an tar ach amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Download Failed"
 msgid "Download only the dsc"
-msgstr "Theip ar an Íoslódáil"
+msgstr "Íoslódáil an dsc amháin"
 
 #: apt-private/private-cmndline.cc
 #, fuzzy
-#| msgid "Failed to process build dependencies"
+#| msgid "Dependency generation"
+msgid "Dependency resolution options:"
+msgstr "Gineadh spleáchais"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Building dependency tree"
+msgid "Build dependency options:"
+msgstr "Crann spleáchais a thógáil"
+
+#: apt-private/private-cmndline.cc
 msgid "Only process architecture-dependent build dependencies"
-msgstr "Theip ar spleáchas tógála a phróiseáil"
+msgstr "Spleáchais thógála atá ag brath ar ailtireacht phróisis amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Failed to process build dependencies"
 msgid "Only process architecture-independent build dependencies"
-msgstr "Theip ar spleáchas tógála a phróiseáil"
+msgstr "Spleáchais thógála neamhspleácha ar ailtireacht phróisis amháin"
+
+#: apt-private/private-cmndline.cc
+msgid "Index target options:"
+msgstr ""
 
 #: apt-private/private-cmndline.cc
 msgid "Output format"
-msgstr ""
+msgstr "Formáid aschuir"
 
 #: apt-private/private-cmndline.cc
 msgid "Show release info"
-msgstr ""
+msgstr "Taispeáin eolas scaoilte"
+
+#: apt-private/private-cmndline.cc
+#, fuzzy
+#| msgid "Common options:"
+msgid "Common package management options:"
+msgstr "Roghanna coitianta:"
 
 #: apt-private/private-cmndline.cc
 msgid "Download only; do not install or unpack"
-msgstr ""
+msgstr "Íoslódáil amháin; ná suiteáil ná díphacáil"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Suggested packages:"
 msgid "Show upgraded packages"
-msgstr "Moltaí pacáiste:"
+msgstr "Taispeáin pacáistí uasghrádaithe"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Broken packages"
 msgid "Download packages"
-msgstr "Pacáistí briste"
+msgstr "Íoslódáil pacáistí"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Some packages could not be authenticated"
 msgid "Ignore packages that cannot be retrieved"
-msgstr "Ní fhéadfaí roinnt pacáistí a fhíordheimhniú"
+msgstr "Déan neamhaird de phacáistí nach féidir a aisghabháil"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Changing held packages:"
 msgid "Ignore held packages"
-msgstr "Athrú pacáistí atá ar coimeád:"
+msgstr "Déan neamhaird de phacáistí atá ar coimeád"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "remove packages"
 msgid "Upgrade packages"
-msgstr "bain pacáistí"
+msgstr "Pacáistí uasghrádaithe"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "remove packages"
 msgid "Only upgrade packages"
-msgstr "bain pacáistí"
+msgstr "Pacáistí uasghrádaithe amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Changing held packages:"
 msgid "Allow changing held packages"
-msgstr "Athrú pacáistí atá ar coimeád:"
+msgstr "Ceadaigh pacáistí atá ar coimeád a athrú"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "reinstall packages"
 msgid "Allow removing essential packages"
-msgstr "athshuiteáil pacáistí"
+msgstr "Ceadaigh pacáistí riachtanacha a bhaint"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow downgrading packages"
-msgstr ""
+msgstr "Ceadaigh pacáistí a íosghrádú"
 
 #: apt-private/private-cmndline.cc
 msgid "Force yes (deprecated)"
-msgstr ""
+msgstr "Fórsáil tá (as feidhm)"
 
 #: apt-private/private-cmndline.cc
 msgid "Print URIs"
-msgstr ""
+msgstr "URIanna Priontála"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Trivial Only specified but this is not a trivial operation."
 msgid "Only perform trivial operations"
-msgstr "Trivial Sonraithe amháin ach ní oibríocht thábhachtach é seo."
+msgstr "Déan oibríochtaí beaga amháin"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Mark the given packages as automatically installed"
 msgid "Mark packages as automatically installed"
-msgstr "Marcáil na pacáistí tugtha mar atá suiteáilte"
+msgstr "Marcáil pacáistí mar atá suiteáilte go huathoibríoch"
 
 #: apt-private/private-cmndline.cc cmdline/apt-get.cc
 msgid "Remove packages"
@@ -2398,39 +2495,23 @@ msgstr "Bain pacáistí"
 
 #: apt-private/private-cmndline.cc
 msgid "Allow unauthenticated packages"
-msgstr ""
+msgstr "Ceadaigh pacáistí neamhfhíordheimhnithe"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Recommended packages:"
 msgid "Install recommended packages"
-msgstr "Pacáistí molta:"
+msgstr "Suiteáil na pacáistí molta"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Suggested packages:"
 msgid "Install suggested packages"
-msgstr "Moltaí pacáiste:"
+msgstr "Suiteáil na pacáistí molta"
 
 #: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "Solving dependencies"
 msgid "Fix broken policy dependencies"
-msgstr "Ag réiteach spleáchais"
+msgstr "Deisigh spleáchais pholasaí briste"
 
 #: apt-private/private-cmndline.cc
 msgid "<value>"
-msgstr ""
-
-#: apt-private/private-cmndline.cc
-#, fuzzy
-#| msgid "optional"
-msgid "Options:"
-msgstr "roghnach"
-
-#: apt-private/private-cmndline.cc
-msgid "Common options:"
-msgstr ""
+msgstr "<luach>"
 
 #: apt-private/private-cmndline.cc
 msgid "Most used commands:"
@@ -2442,6 +2523,8 @@ msgid ""
 "See %s, apt.conf(5), sources.list(5), apt_preferences(5),\n"
 "and apt-secure(8) for more information.\n"
 msgstr ""
+"Féach %s, apt.conf(5), sources.list(5), apt_preferences(5),\n"
+"agus apt-secure(8) le haghaidh tuilleadh eolais.\n"
 
 #: apt-private/private-cmndline.cc
 #, c-format
@@ -2512,10 +2595,9 @@ msgid "Couldn't determine free space in %s"
 msgstr "Níorbh fhéidir spás saor in %s a chinneadh"
 
 #: apt-private/private-download.cc
-#, fuzzy, c-format
-#| msgid "Couldn't determine free space in %s"
+#, c-format
 msgid "Couldn't determine filesystem statistics of %s."
-msgstr "Níorbh fhéidir spás saor in %s a chinneadh"
+msgstr "Níorbh fhéidir staitisticí córas comhad %s a chinneadh."
 
 #: apt-private/private-download.cc
 #, c-format
@@ -3548,6 +3630,13 @@ msgstr "Ba chóir an iontráil %s do '%s' a uasghrádú go deb822 .sources"
 msgid "Missing Signed-By in the %s entry for '%s'"
 msgstr "Signed-By ar iarraidh san iontráil %s do '%s'"
 
+#. TRANSLATOR: the first is manpage reference, the last the URI from a sources.list
+#: apt-private/private-update.cc
+#, fuzzy, c-format
+#| msgid "Missing Signed-By in the %s entry for '%s'"
+msgid "Deprecated Signed-By fingerprint in the %s entry for '%s'"
+msgstr "Signed-By ar iarraidh san iontráil %s do '%s'"
+
 #: apt-private/private-update.cc
 msgid ""
 "Consider migrating all sources.list(5) entries to the deb822 .sources format"
@@ -4203,6 +4292,10 @@ msgid ""
 "Display packages matching the given names, glob patterns, or\n"
 "apt-patterns. Similar to dpkg-query --list but with filtering.\n"
 msgstr ""
+"Úsáid: apt [roghanna] list [patrún(anna)]\n"
+"\n"
+"Taispeáin pacáistí a mheaitseálann na hainmneacha tugtha, patrúin glob, nó\n"
+"apt-patterns. Cosúil le dpkg-query --list ach le scagadh.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4211,6 +4304,10 @@ msgid ""
 "Search package names and descriptions for the given regex terms\n"
 "and display matches.\n"
 msgstr ""
+"Úsáid: apt [options] search <regex>\n"
+"\n"
+"Cuardaigh ainmneacha agus tuairiscí pacáiste do na téarmaí regex tugtha\n"
+"agus taispeáin na comhoiriúnachtaí.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4220,6 +4317,51 @@ msgid ""
 "dependencies, install/download size, available sources, and the\n"
 "package description.\n"
 msgstr ""
+"Úsáid: apt [options] show <pacáiste(í)>\n"
+"\n"
+"Taispeáin faisnéis mhionsonraithe faoin bpacáiste(í) tugtha, lena n-"
+"áirítear\n"
+"spleáchais, méid suiteála/íoslódála, foinsí atá ar fáil, agus\n"
+"cur síos ar an bpacáiste.\n"
+
+#: cmdline/apt.cc
+#, fuzzy
+#| msgid ""
+#| "Usage: apt [options] search <regex>\n"
+#| "\n"
+#| "Search package names and descriptions for the given regex terms\n"
+#| "and display matches.\n"
+msgid ""
+"Usage: apt [options] showsrc <package(s)>\n"
+"\n"
+"Show source package records matching the given package names.\n"
+msgstr ""
+"Úsáid: apt [options] search <regex>\n"
+"\n"
+"Cuardaigh ainmneacha agus tuairiscí pacáiste do na téarmaí regex tugtha\n"
+"agus taispeáin na comhoiriúnachtaí.\n"
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] depends <package(s)>\n"
+"\n"
+"Show dependencies of the given packages and the packages that can\n"
+"satisfy them.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] rdepends <package(s)>\n"
+"\n"
+"Show reverse dependencies of the given packages.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] policy [<package(s)>]\n"
+"\n"
+"Show configured source priorities and package policy information.\n"
+msgstr ""
 
 #: cmdline/apt.cc
 #, c-format
@@ -4227,6 +4369,8 @@ msgid ""
 "Usage: apt [options] %s <package(s)>\n"
 "\n"
 msgstr ""
+"Úsáid: apt [roghanna] %s <pacáiste(í)>\n"
+"\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4234,6 +4378,9 @@ msgid ""
 "glob, or regex. Append + to a name to install it, or - to remove it.\n"
 "Select a version with pkg=version, or a release with pkg/codename.\n"
 msgstr ""
+"Suiteáil, athshuiteáil, bain, nó glan pacáistí atá sonraithe de réir ainm,\n"
+"glob, nó regex. Cuir + le hainm chun é a shuiteáil, nó - le é a bhaint.\n"
+"Roghnaigh leagan le pkg=version, nó scaoileadh le pkg/codename.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4242,6 +4389,41 @@ msgid ""
 "Remove packages that were automatically installed to satisfy\n"
 "dependencies and are no longer needed.\n"
 msgstr ""
+"Úsáid: apt [options] autoremove\n"
+"\n"
+"Bain pacáistí a suiteáladh go huathoibríoch chun freastal ar\n"
+"spleáchais agus nach bhfuil gá leo a thuilleadh.\n"
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] clean\n"
+"\n"
+"Remove retrieved package files from the local cache.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] distclean\n"
+"\n"
+"Remove downloaded package-list files, keeping release metadata.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+#, fuzzy
+#| msgid ""
+#| "Usage: apt [options] autoremove\n"
+#| "\n"
+#| "Remove packages that were automatically installed to satisfy\n"
+#| "dependencies and are no longer needed.\n"
+msgid ""
+"Usage: apt [options] autoclean\n"
+"\n"
+"Remove cached package files that can no longer be downloaded.\n"
+msgstr ""
+"Úsáid: apt [options] autoremove\n"
+"\n"
+"Bain pacáistí a suiteáladh go huathoibríoch chun freastal ar\n"
+"spleáchais agus nach bhfuil gá leo a thuilleadh.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4251,6 +4433,11 @@ msgid ""
 "Run this before upgrade or install to ensure you have the latest\n"
 "package lists.\n"
 msgstr ""
+"Úsáid: apt [roghanna] update\n"
+"\n"
+"Íoslódáil faisnéis phacáiste ó na foinsí cumraithe go léir.\n"
+"Rith é seo roimh uasghrádú nó suiteáil chun a chinntiú go\n"
+"bhfuil na liostaí pacáistí is déanaí agat.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4261,6 +4448,13 @@ msgid ""
 "are removed. If a package is given as an argument, it is installed\n"
 "before the upgrade.\n"
 msgstr ""
+"Úsáid: apt [roghanna] upgrade [pacáiste(í)]\n"
+"\n"
+"Suiteáil uasghráduithe atá ar fáil do na pacáistí suiteáilte go léir. Is "
+"féidir\n"
+"pacáistí nua a shuiteáil chun spleáchais a shásamh, ach ní bhaintear aon\n"
+"phacáistí suiteáilte. Má thugtar pacáiste mar argóint, suiteáiltear é roimh\n"
+"an uasghrádú.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4270,6 +4464,11 @@ msgid ""
 "upgrade the system as a whole. If a package is given as an\n"
 "argument, it is installed before the upgrade.\n"
 msgstr ""
+"Úsáid: apt [roghanna] full-upgrade [pacáiste(í)]\n"
+"\n"
+"Uasghrádaigh an córas, ag baint na pacáistí suiteáilte más gá chun\n"
+"an córas a uasghrádú ina iomláine. Má thugtar pacáiste mar\n"
+"argóint, suiteáiltear é roimh an uasghrádú.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4280,6 +4479,47 @@ msgid ""
 "\n"
 "Example: apt satisfy \"foo, bar (>= 1.0)\" \"Conflicts: baz\"\n"
 msgstr ""
+"Úsáid: apt [options] satisfy <dependency-string(s)>\n"
+"\n"
+"Sásaigh na teaghráin spleáchais tugtha, mar a úsáidtear i Build-Depends.\n"
+"Cuir \"Conflicts: \" roimh argóint chun coimhlintí a láimhseáil.\n"
+"\n"
+"Sampla: apt satisfy \"foo, bar (>= 1.0)\" \"Conflicts: baz\"\n"
+
+#: cmdline/apt.cc
+#, fuzzy
+#| msgid "Download the binary package into the current directory"
+msgid ""
+"Usage: apt [options] source <package(s)>\n"
+"\n"
+"Download source packages into the current directory.\n"
+msgstr "Íoslódáil an pacáiste dénártha isteach san eolaire reatha"
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] build-dep <source-package(s)>\n"
+"\n"
+"Install or remove packages to satisfy build dependencies for\n"
+"source packages.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+#, fuzzy
+#| msgid "Download the binary package into the current directory"
+msgid ""
+"Usage: apt [options] download <package(s)>\n"
+"\n"
+"Download binary packages into the current directory.\n"
+msgstr "Íoslódáil an pacáiste dénártha isteach san eolaire reatha"
+
+#: cmdline/apt.cc
+#, fuzzy
+#| msgid "Download and display the changelog for the given package"
+msgid ""
+"Usage: apt [options] changelog <package(s)>\n"
+"\n"
+"Download and display changelogs for the given packages.\n"
+msgstr "Íoslódáil agus taispeáin an changelog don phacáiste tugtha"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4290,6 +4530,14 @@ msgid ""
 "shows why an installed package is present; why-not shows why a\n"
 "package cannot be installed. Takes a single package name.\n"
 msgstr ""
+"Úsáid: apt [options] why <pacáiste>\n"
+"       apt [options] why-not <pacáiste>\n"
+"\n"
+"Mínigh cén fáth a bhfuil pacáiste suiteáilte nó nach bhfuil. Taispeánann an "
+"t-ordú\n"
+"why cén fáth a bhfuil pacáiste suiteáilte i láthair; taispeánann why-not cén "
+"fáth\n"
+"nach féidir pacáiste a shuiteáil. Glacann sé ainm pacáiste amháin.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4298,6 +4546,10 @@ msgid ""
 "Edit sources.list files in your preferred text editor, with basic\n"
 "sanity checks.\n"
 msgstr ""
+"Úsáid: apt [roghanna] edit-sources\n"
+"\n"
+"Cuir comhaid sources.list in eagar i do eagarthóir téacs is fearr\n"
+"leat, le seiceálacha bunúsacha sláintíochta.\n"
 
 #: cmdline/apt.cc
 msgid ""
@@ -4305,6 +4557,45 @@ msgid ""
 "\n"
 "Convert .list files to the .sources format, adding Signed-By\n"
 "values where possible. Old files are saved as .list.bak.\n"
+msgstr ""
+"Úsáid: apt [roghanna] modernize-sources\n"
+"\n"
+"Tiontaigh comhaid .list go formáid .sources, ag cur luachanna Sínithe-Ag\n"
+"leis más féidir. Sábháiltear seanchomhaid mar .list.bak.\n"
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] history-list\n"
+"\n"
+"List recorded package transactions.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] history-info <transaction-id(s)>\n"
+"\n"
+"Show detailed information about recorded package transactions.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] history-redo <transaction-id>\n"
+"\n"
+"Reapply the changes from a recorded package transaction.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] history-undo <transaction-id>\n"
+"\n"
+"Undo the changes from a recorded package transaction.\n"
+msgstr ""
+
+#: cmdline/apt.cc
+msgid ""
+"Usage: apt [options] history-rollback <transaction-id>\n"
+"\n"
+"Roll back package state to a recorded transaction.\n"
 msgstr ""
 
 #. query
@@ -4760,6 +5051,9 @@ msgid ""
 "Authentication credentials may be configured in %s, but the file(s) are not "
 "readable by the current user. Try running this command as root."
 msgstr ""
+"B’fhéidir go bhfuil dintiúir fíordheimhnithe cumraithe i %s, ach níl an "
+"comhad/na comhaid inléite ag an úsáideoir reatha. Bain triail as an ordú seo "
+"a rith mar fhréamh."
 
 #: methods/basehttp.cc
 msgid "Bad header data"

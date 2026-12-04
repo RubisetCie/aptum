@@ -44,16 +44,14 @@ triehash
 cmake
 
 # Dependencies
-gnutls-dev
 libdb-dev
 libudev-dev
 libbz2-dev
 libzstd-dev
+libxxhash-dev
 libsystemd-dev
 libseccomp-dev
 libssl-dev
-libgcrypt20-dev
-libxxhash-dev
 liblzma-dev
 liblz4-dev
 zlib1g-dev
@@ -101,5 +99,5 @@ Many more things could and should be said about APT and its usage but are more t
 - [Protocol specification of APT's communication with external installation planners (EIPP)](./doc/external-installation-planner-protocol.md)
 - [How to use and configure APT to acquire additional files in 'update' operations](./doc/acquire-additional-files.md)
 - [Download and package installation progress reporting details](./doc/progress-reporting.md)
-- [Remarks on DNS SRV record support in APT](./doc/srv-records-support.md)
+- [Remarks on DNS SRV record support in APT](./doc/apt-transport-http.1.xml)
 - [Protocol specification of APT interfacing with external hooks via JSON](./doc/json-hooks-protocol.md)

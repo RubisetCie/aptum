@@ -453,7 +453,7 @@ bool pkgAcquire::Worker::RunMessages()
 		  HashStringList const ExpectedHashes = Itm->GetExpectedHashes();
 		  if (ExpectedHashes.usable() == true && RealFileExists(filename))
 		  {
-		     Hashes calc(ExpectedHashes);
+		     Hashes calc(ExpectedHashes, Hashes::Selection::Strongest);
 		     FileFd file(filename, FileFd::ReadOnly, FileFd::None);
 		     calc.AddFD(file);
 		     ReceivedHashes = calc.GetHashStringList();
@@ -539,6 +539,13 @@ bool pkgAcquire::Worker::RunMessages()
 		     but the hashes for the compressed file. What we have was good through
 		     so all we have to ensure later is that we are not stalled. */
 		  consideredOkay = isIMSHit;
+	       }
+	       else if (ExpectedHashes.usable() && not ReceivedHashes.usable())
+	       {
+		  /* The comparison below skips hash types only one side has,
+		     so a computed list without any usable hash (OpenSSL could
+		     not provide it) would match on the file size alone. */
+		  consideredOkay = false;
 	       }
 	       else if (ReceivedHashes == ExpectedHashes)
 		  consideredOkay = true;

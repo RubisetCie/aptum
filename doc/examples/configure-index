@@ -256,6 +256,7 @@ Acquire
   };
   Source-Symlinks "<BOOL>";
   ForceHash "<STRING>"; // hashmethod used for expected hash: sha256, sha1 or md5sum
+  ComputeAllHashes "<BOOL>"; // compute every published hash, not just the strongest trusted one
   Send-URI-Encoded "<BOOL>"; // false does the old encode/decode dance even if we could avoid it
   URIEncode "<STRING>"; // characters to encode with percent encoding
 
@@ -644,6 +645,8 @@ APT::FTPArchive::release
    SHA1 "<BOOL>";
    SHA256 "<BOOL>";
    SHA512 "<BOOL>";
+   SHA3-256 "<BOOL>";
+   SHA3-512 "<BOOL>";
    Architectures "<STRING>";
    Codename "<STRING>";
    Components "<STRING>";
@@ -782,16 +785,22 @@ apt::ftparchive::md5 "<BOOL>";
 apt::ftparchive::sha1 "<BOOL>";
 apt::ftparchive::sha256 "<BOOL>";
 apt::ftparchive::sha512 "<BOOL>";
+apt::ftparchive::sha3-256 "<BOOL>";
+apt::ftparchive::sha3-512 "<BOOL>";
 apt::ftparchive::dobyhash "<BOOL>";
 apt::ftparchive::showcachemisses "<BOOL>";
 apt::ftparchive::sources::md5 "<BOOL>";
 apt::ftparchive::sources::sha1 "<BOOL>";
 apt::ftparchive::sources::sha256 "<BOOL>";
 apt::ftparchive::sources::sha512 "<BOOL>";
+apt::ftparchive::sources::sha3-256 "<BOOL>";
+apt::ftparchive::sources::sha3-512 "<BOOL>";
 apt::ftparchive::packages::md5 "<BOOL>";
 apt::ftparchive::packages::sha1 "<BOOL>";
 apt::ftparchive::packages::sha256 "<BOOL>";
 apt::ftparchive::packages::sha512 "<BOOL>";
+apt::ftparchive::packages::sha3-256 "<BOOL>";
+apt::ftparchive::packages::sha3-512 "<BOOL>";
 apt::ftparchive::dobyhash "<BOOL>";
 apt::ftparchive::readonlydb "<BOOL>";
 apt::ftparchive::nooverridemsg "<BOOL>";

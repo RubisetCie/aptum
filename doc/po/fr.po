@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: apt-doc 2.9.14\n"
 "Report-Msgid-Bugs-To: APT Development Team <deity@lists.debian.org>\n"
-"POT-Creation-Date: 2026-08-14 14:52+0000\n"
+"POT-Creation-Date: 2026-11-16 22:18+0100\n"
 "PO-Revision-Date: 2025-04-15 13:14+0200\n"
 "Last-Translator: bubu <bubub@no-log.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -1167,6 +1167,14 @@ msgstr ""
 "literal> ou <literal>dist-upgrade</literal>. Veuillez noter que l'indicateur "
 "de progression d'ensemble peut être imprécis puisque la taille des fichiers "
 "de paquet ne peut être connue à l'avance."
+
+#. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: apt-get.8.xml
+msgid ""
+"The <literal>update</literal> command always regenerates the cache even if "
+"no changes were detected, providing resilience across a range of possible "
+"bugs."
+msgstr ""
 
 #. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: apt-get.8.xml
@@ -5091,6 +5099,38 @@ msgstr ""
 #. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: apt.conf.5.xml
 msgid ""
+"Compute every checksum a repository lists for a file instead of only the "
+"strongest one APT trusts. False by default."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: apt.conf.5.xml
+msgid ""
+"A download is accepted only if every checksum APT computed for it matches "
+"the value the repository published, and at least one such checksum exists. "
+"Adding a weak checksum like <literal>MD5Sum</literal> to a file that is "
+"already covered by <literal>SHA256</literal> therefore does not make the "
+"check any harder to forge, it only digests every byte of the download a "
+"second time. APT consequently computes just the strongest checksum it is "
+"willing to trust (see <option>APT::Hashes::<replaceable>HashName</"
+"replaceable>::Untrusted</option> and <option>Acquire::ForceHash</option>) "
+"and ignores the weaker ones. Files for which the repository publishes no "
+"trustworthy checksum at all are unaffected and are still handled as "
+"described in &apt-secure;."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: apt.conf.5.xml
+msgid ""
+"Setting this option to true restores the historic behaviour of computing all "
+"published checksums, at the cost of one additional pass over every "
+"downloaded byte per extra checksum. It is meant for diagnosing repositories "
+"that publish inconsistent checksums."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: apt.conf.5.xml
+msgid ""
 "The options in these scopes configure APT's acquire transports for the "
 "protocols HTTP and HTTPS and are documented in the &apt-transport-http; and "
 "&apt-transport-https; manpages respectively."
@@ -8639,28 +8679,46 @@ msgstr ""
 
 #. type: Content of: <refentry><refsect1><para><itemizedlist><listitem><para>
 #: sources.list.5.xml
+#, fuzzy
+#| msgid ""
+#| "<option>Signed-By</option> (<option>signed-by</option>)  is an option to "
+#| "require a repository to pass &apt-secure; verification with a certain set "
+#| "of keys rather than all trusted keys apt has configured.  It is specified "
+#| "as a list of absolute paths to keyring files (have to be accessible and "
+#| "readable for the <literal>_apt</literal> system user, so ensure everyone "
+#| "has read-permissions on the file) and fingerprints of keys to select from "
+#| "these keyrings. The recommended locations for keyrings are <filename>/usr/"
+#| "share/keyrings</filename> for keyrings managed by packages, and "
+#| "<filename>/etc/apt/keyrings</filename> for keyrings managed by the system "
+#| "operator.  If no keyring files are specified the default is the "
+#| "<filename>trusted.gpg</filename> keyring and all keyrings in the "
+#| "<filename>trusted.gpg.d/</filename> directory.  If no fingerprint is "
+#| "specified all keys in the keyrings are selected. A fingerprint will "
+#| "accept also all signatures by a subkey of this key, if this isn't desired "
+#| "an exclamation mark (<literal>!</literal>) can be appended to the "
+#| "fingerprint to disable this behaviour.  The option defaults to the value "
+#| "of the option with the same name if set in the previously acquired "
+#| "<filename>Release</filename> file of this repository (only fingerprints "
+#| "can be specified there through).  Otherwise all keys in the trusted "
+#| "keyrings are considered valid signers for this repository.  The option "
+#| "may also be set directly to an embedded GPG public key block. Special "
+#| "care is needed to encode the empty line with leading spaces and \".\": "
+#| "<placeholder type=\"literallayout\" id=\"0\"/>"
 msgid ""
 "<option>Signed-By</option> (<option>signed-by</option>)  is an option to "
 "require a repository to pass &apt-secure; verification with a certain set of "
 "keys rather than all trusted keys apt has configured.  It is specified as a "
 "list of absolute paths to keyring files (have to be accessible and readable "
 "for the <literal>_apt</literal> system user, so ensure everyone has read-"
-"permissions on the file) and fingerprints of keys to select from these "
-"keyrings. The recommended locations for keyrings are <filename>/usr/share/"
-"keyrings</filename> for keyrings managed by packages, and <filename>/etc/apt/"
-"keyrings</filename> for keyrings managed by the system operator.  If no "
-"keyring files are specified the default is the <filename>trusted.gpg</"
-"filename> keyring and all keyrings in the <filename>trusted.gpg.d/</"
-"filename> directory.  If no fingerprint is specified all keys in the "
-"keyrings are selected. A fingerprint will accept also all signatures by a "
-"subkey of this key, if this isn't desired an exclamation mark (<literal>!</"
-"literal>) can be appended to the fingerprint to disable this behaviour.  The "
-"option defaults to the value of the option with the same name if set in the "
-"previously acquired <filename>Release</filename> file of this repository "
-"(only fingerprints can be specified there through).  Otherwise all keys in "
-"the trusted keyrings are considered valid signers for this repository.  The "
-"option may also be set directly to an embedded GPG public key block. Special "
-"care is needed to encode the empty line with leading spaces and \".\": "
+"permissions on the file). The recommended locations for keyrings are "
+"<filename>/usr/share/keyrings</filename> for keyrings managed by packages, "
+"and <filename>/etc/apt/keyrings</filename> for keyrings managed by the "
+"system operator.  If no keyring files are specified the default is the "
+"<filename>trusted.gpg</filename> keyring and all keyrings in the "
+"<filename>trusted.gpg.d/</filename> directory.  All keys in the trusted "
+"keyrings are considered valid signers for this repository.  The option may "
+"also be set directly to an embedded OpenPGP public key block. Special care "
+"is needed to encode the empty line with leading spaces and \".\": "
 "<placeholder type=\"literallayout\" id=\"0\"/>"
 msgstr ""
 "<option>Signed-By</option> (<option>signed-by</option>) est une option pour "
@@ -9652,6 +9710,18 @@ msgstr ""
 
 #. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: apt-ftparchive.1.xml
+#, fuzzy
+#| msgid ""
+#| "Values for the additional metadata fields in the Release file are taken "
+#| "from the corresponding variables under <literal>APT::FTPArchive::Release</"
+#| "literal>, e.g. <literal>APT::FTPArchive::Release::Origin</literal>. The "
+#| "supported fields are <literal>Origin</literal>, <literal>Label</literal>, "
+#| "<literal>Suite</literal>, <literal>Version</literal>, <literal>Codename</"
+#| "literal>, <literal>Date</literal>, <literal>NotAutomatic</literal>, "
+#| "<literal>ButAutomaticUpgrades</literal>, <literal>Acquire-By-Hash</"
+#| "literal>, <literal>Valid-Until</literal>, <literal>Signed-By</literal>, "
+#| "<literal>Architectures</literal>, <literal>Components</literal> and "
+#| "<literal>Description</literal>."
 msgid ""
 "Values for the additional metadata fields in the Release file are taken from "
 "the corresponding variables under <literal>APT::FTPArchive::Release</"
@@ -9660,9 +9730,8 @@ msgid ""
 "<literal>Suite</literal>, <literal>Version</literal>, <literal>Codename</"
 "literal>, <literal>Date</literal>, <literal>NotAutomatic</literal>, "
 "<literal>ButAutomaticUpgrades</literal>, <literal>Acquire-By-Hash</literal>, "
-"<literal>Valid-Until</literal>, <literal>Signed-By</literal>, "
-"<literal>Architectures</literal>, <literal>Components</literal> and "
-"<literal>Description</literal>."
+"<literal>Valid-Until</literal>, <literal>Architectures</literal>, "
+"<literal>Components</literal> and <literal>Description</literal>."
 msgstr ""
 "La valeur des autres champs de métadonnées du fichier Release sont tirées de "
 "la valeur correspondante dans <literal>APT::FTPArchive::Release</literal>, "
@@ -10313,17 +10382,33 @@ msgstr ""
 
 #. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: apt-ftparchive.1.xml
+#, fuzzy
+#| msgid ""
+#| "Generate the given checksum. These options default to on, when turned off "
+#| "the generated index files will not have the checksum fields where "
+#| "possible.  Configuration Items: <literal>APT::FTPArchive::"
+#| "<replaceable>Checksum</replaceable></literal> and "
+#| "<literal>APT::FTPArchive::<replaceable>Index</replaceable>::"
+#| "<replaceable>Checksum</replaceable></literal> where "
+#| "<literal><replaceable>Index</replaceable></literal> can be "
+#| "<literal>Packages</literal>, <literal>Sources</literal> or "
+#| "<literal>Release</literal> and <literal><replaceable>Checksum</"
+#| "replaceable></literal> can be <literal>MD5</literal>, <literal>SHA1</"
+#| "literal>, <literal>SHA256</literal> or <literal>SHA512</literal>."
 msgid ""
 "Generate the given checksum. These options default to on, when turned off "
 "the generated index files will not have the checksum fields where possible.  "
-"Configuration Items: <literal>APT::FTPArchive::<replaceable>Checksum</"
-"replaceable></literal> and <literal>APT::FTPArchive::<replaceable>Index</"
-"replaceable>::<replaceable>Checksum</replaceable></literal> where "
+"<option>--sha3-256</option> and <option>--sha3-512</option> are the "
+"exception and default to off.  Configuration Items: "
+"<literal>APT::FTPArchive::<replaceable>Checksum</replaceable></literal> and "
+"<literal>APT::FTPArchive::<replaceable>Index</replaceable>::"
+"<replaceable>Checksum</replaceable></literal> where "
 "<literal><replaceable>Index</replaceable></literal> can be "
 "<literal>Packages</literal>, <literal>Sources</literal> or <literal>Release</"
 "literal> and <literal><replaceable>Checksum</replaceable></literal> can be "
-"<literal>MD5</literal>, <literal>SHA1</literal>, <literal>SHA256</literal> "
-"or <literal>SHA512</literal>."
+"<literal>MD5</literal>, <literal>SHA1</literal>, <literal>SHA256</literal>, "
+"<literal>SHA512</literal>, <literal>SHA3-256</literal> or <literal>SHA3-512</"
+"literal>."
 msgstr ""
 "Créer la somme de contrôle indiquée. Ces options sont actives par défaut. "
 "Quand elles sont désactivées, les fichiers d'index créés n'auront pas de "
@@ -11046,6 +11131,63 @@ msgstr ""
 "un champ d'en-tête <literal>Accept: text/*</literal> au serveur pour les "
 "requêtes sans extension de fichier pour éviter que le serveur ne tente une "
 "négociation de contenu."
+
+#. type: Content of: <refentry><refsect1><title>
+#: apt-transport-http.1.xml
+#, fuzzy
+#| msgid "User Configuration"
+msgid "Network configuration"
+msgstr "Configuration utilisateur"
+
+#. type: Content of: <refentry><refsect1><refsect2><title>
+#: apt-transport-http.1.xml
+msgid "SRV records"
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><refsect2><para>
+#: apt-transport-http.1.xml
+msgid ""
+"This transport supports a subset of the DNS SRV server records protocol as "
+"described in RFC 2782 for service discovery. SRV records are an integral "
+"part of the download approach rather than a fallback: the servers they name "
+"take priority, and the host given in the URI is only contacted if no usable "
+"SRV records exist. The lookup can be disabled with the &apt-conf; option "
+"<literal>Acquire::EnableSrvRecords</literal>."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><refsect2><para>
+#: apt-transport-http.1.xml
+msgid ""
+"Before connecting to the requested server APT will send a SRV record request "
+"of the form <literal>_<replaceable>protocol</"
+"replaceable>._tcp._<replaceable>host</replaceable></literal>, e.g. "
+"<literal>_http._tcp.ftp.debian.org</literal> or "
+"<literal>_http._tcp.security.debian.org</literal>."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><refsect2><para>
+#: apt-transport-http.1.xml
+msgid ""
+"If the server sends SRV records as a reply APT will use those to connect to "
+"the server(s) in this reply. It will honor the <literal>priority</literal> "
+"field in the reply, trying servers with a lower priority value first and "
+"spreading consecutive connections across the servers of the same priority."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><refsect2><para>
+#: apt-transport-http.1.xml
+msgid ""
+"However it does not implement the <literal>weight</literal> algorithm as "
+"described in RFC 2782. It will use an equal weight for each server of the "
+"same priority."
+msgstr ""
+
+#. type: Content of: <refentry><refsect1><refsect2><para>
+#: apt-transport-http.1.xml
+msgid ""
+"If connecting to a server fails APT will retry with the next one and remove "
+"the server from the list of valid servers for this session."
+msgstr ""
 
 #. type: Content of: <refentry><refsect1><literallayout>
 #: apt-transport-http.1.xml
@@ -12721,7 +12863,7 @@ msgstr ""
 #: guide.dbk
 msgid ""
 "For instance, mailcrypt is an emacs extension that aids in encrypting email "
-"with GPG. Without GPGP installed mailcrypt is useless, so mailcrypt has a "
+"with GPG. Without GPG installed mailcrypt is useless, so mailcrypt has a "
 "simple dependency on GPG. Also, because it is an emacs extension it has a "
 "simple dependency on emacs, without emacs it is completely useless."
 msgstr ""

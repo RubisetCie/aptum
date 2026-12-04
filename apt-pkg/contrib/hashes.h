@@ -34,6 +34,9 @@ class APT_PUBLIC HashString
  protected:
    std::string Type;
    std::string Hash;
+   // Ordered strongest first. FromFile() picks [0] when no type is given,
+   // HashStringList::find(NULL) returns the first type present, and the
+   // acquire worker reads hashes out of method messages in this order.
    static const char * _SupportedHashes[10];
 
    // internal helper
@@ -197,7 +200,7 @@ class APT_PUBLIC Hashes
    {return Add(Beg,End-Beg);};
 
    enum SupportedHashes { MD5SUM = (1 << 0), SHA1SUM = (1 << 1), SHA256SUM = (1 << 2),
-      SHA512SUM = (1 << 3) };
+      SHA512SUM = (1 << 3), SHA3_256SUM = (1 << 4), SHA3_512SUM = (1 << 5) };
    bool AddFD(int const Fd,unsigned long long Size = 0);
    bool AddFD(FileFd &Fd,unsigned long long Size = 0);
 
@@ -216,6 +219,27 @@ class APT_PUBLIC Hashes
    explicit Hashes(unsigned int const Hashes);
    /** @param Hashes is a list of hashes */
    explicit Hashes(HashStringList const &Hashes);
+
+   /** \brief Which of the hashes a list names are actually computed. */
+   enum class Selection
+   {
+      /** \brief Every algorithm the list names. */
+      All,
+      /** \brief Only the strongest algorithm we trust, plus the file size.
+       *
+       * HashStringList::operator== only compares hashes present in both
+       * lists, so computing the weaker ones too buys nothing. Use only where
+       * the result is compared against an expectation, not probed for which
+       * hash types it has (pkgAcqDiffIndex::ParseDiffIndex does that).
+       *
+       * Honors Acquire::ComputeAllHashes and Acquire::ForceHash; if no usable
+       * hash can be selected it falls back to All, never to the file size.
+       */
+      Strongest,
+   };
+   /** @param Hashes is a list of hashes
+    *  @param Selection which of those hashes to compute */
+   Hashes(HashStringList const &Hashes, Selection const Selection);
    virtual ~Hashes();
 };
 

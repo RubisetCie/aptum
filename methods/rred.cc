@@ -692,7 +692,7 @@ class RredMethod final : public aptMethod {
 		  << std::endl;
 
 	    FileFd p;
-	    Hashes patch_hash(I->ExpectedHashes);
+	    Hashes patch_hash(I->ExpectedHashes, Hashes::Selection::Strongest);
 	    // all patches are compressed, even if the name doesn't reflect it
 	    if (p.Open(patch_name, FileFd::ReadOnly, FileFd::Gzip) == false ||
 		  patch.read_diff(p, &patch_hash) == false)
@@ -718,17 +718,17 @@ class RredMethod final : public aptMethod {
 	       std::clog << "FAILED to open inp " << Path << std::endl;
 	    return _error->Error("Failed to open inp %s", Path.c_str());
 	 }
-	 if (out.Open(Itm->DestFile, FileFd::WriteOnly | FileFd::Create | FileFd::Empty | FileFd::BufferedWrite, FileFd::Extension) == false)
+	 if (out.Open(Itm->DestFile, FileFd::WriteOnly | FileFd::Create | FileFd::Exclusive | FileFd::BufferedWrite, FileFd::Extension) == false)
 	 {
 	    if (Debug == true)
 	       std::clog << "FAILED to open out " << Itm->DestFile << std::endl;
 	    return _error->Error("Failed to open out %s", Itm->DestFile.c_str());
 	 }
 
-	 Hashes end_hash(Itm->ExpectedHashes);
+	 Hashes end_hash(Itm->ExpectedHashes, Hashes::Selection::Strongest);
 	 if (StartHashes.usable())
 	 {
-	    Hashes start_hash(StartHashes);
+	    Hashes start_hash(StartHashes, Hashes::Selection::Strongest);
 	    patch.apply_against_file(out, inp, &start_hash, &end_hash);
 	    if (start_hash.GetHashStringList() != StartHashes)
 	       _error->Error("The input file hadn't the expected hash!");
@@ -834,9 +834,9 @@ int main(int argc, const char *argv[])
 	 std::clog << "Patching " << CmdL.FileList[0] << " into " << CmdL.FileList[1] << "\n";
       input.Open(CmdL.FileList[0], FileFd::ReadOnly,FileFd::Extension);
       if (compressor == nullptr)
-	 output.Open(CmdL.FileList[1], FileFd::WriteOnly | FileFd::Create | FileFd::Empty | FileFd::BufferedWrite, FileFd::Extension);
+	 output.Open(CmdL.FileList[1], FileFd::WriteOnly | FileFd::Create | FileFd::Exclusive | FileFd::BufferedWrite, FileFd::Extension);
       else
-	 output.Open(CmdL.FileList[1], FileFd::WriteOnly | FileFd::Create | FileFd::Empty | FileFd::BufferedWrite, *compressor);
+	 output.Open(CmdL.FileList[1], FileFd::WriteOnly | FileFd::Create | FileFd::Exclusive | FileFd::BufferedWrite, *compressor);
       argi = 2;
    }
    else

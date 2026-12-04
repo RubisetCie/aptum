@@ -2,7 +2,7 @@
 # Licensed under the same terms as APT; i.e. GPL 2 or later.
 
 # set minimum version
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 4.2)
 project(apt)
 # Generic header locations
 include_directories(${PROJECT_BINARY_DIR}/include)
@@ -18,6 +18,7 @@ cmake_dependent_option(WITH_DOC_GUIDES "Force building guides." OFF "NOT WITH_DO
 cmake_dependent_option(WITH_DOC_DOXYGEN "Force building doxygen documentation." OFF "NOT WITH_DOC" OFF)
 cmake_dependent_option(WITH_DOC_EXAMPLES "Force building example configurations." OFF "NOT WITH_DOC" OFF)
 option(WITH_TESTS "Build tests" ON)
+option(WITH_HEGEL_TESTS "Build Hegel property-based tests (downloads Hegel and libhegel at configure time)" ON)
 option(USE_NLS "Localisation support." ON)
 
 set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/CMake")
@@ -204,7 +205,7 @@ endif()
 # Configure some variables like package, version and architecture.
 set(PACKAGE ${PROJECT_NAME})
 set(PACKAGE_MAIL "APT Development Team <deity@lists.debian.org>")
-set(PACKAGE_VERSION "3.3.3")
+set(PACKAGE_VERSION "3.3.8")
 string(REGEX MATCH "^[0-9.]+" PROJECT_VERSION ${PACKAGE_VERSION})
 
 if (NOT DEFINED DPKG_DATADIR)
