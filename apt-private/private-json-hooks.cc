@@ -7,71 +7,226 @@
  */
 #include <config.h>
 
+#include <apt-core/json/json.h>
 #include <apt-pkg/debsystem.h>
 #include <apt-pkg/fileutl.h>
 #include <apt-pkg/macros.h>
 #include <apt-pkg/strutl.h>
 #include <apt-private/private-json-hooks.h>
-#include <apt-private/private-json-writer.h>
 #include <apt-private/private-output.h>
 
-#include <iomanip>
-#include <ostream>
-#include <sstream>
-#include <stack>
+#include <optional>
+#include <string>
+#include <string_view>
 #include <unordered_map>
+#include <utility>
+#include <vector>
 
 #include <csignal>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <unistd.h>
 
-/**
- * @brief Write a VerFileIterator to a JsonWriter
- */
-static void verFiletoJson(JsonWriter &writer, CacheFile &, pkgCache::VerFileIterator const &vf)
+namespace JSON = APT::JSON;
+
+namespace Hook
 {
-   auto pf = vf.File(); // Packages file
-   auto rf = pf.ReleaseFile(); // release file
+struct Origin;
+struct Version;
+struct Versions;
+struct Package;
+struct Notification;
+struct Hello;
+struct Bye;
+} // namespace Hook
 
-   writer.beginObject();
-   if (not rf.end()) {
+struct Hook::Origin
+{
+   std::optional<std::string> archive;
+   std::optional<std::string> codename;
+   std::optional<std::string> version;
+   std::optional<std::string> origin;
+   std::optional<std::string> label;
+   std::optional<std::string> site;
+};
+
+APT_REFLECT(Hook::Origin,
+	    APT_FIELD(archive),
+	    APT_FIELD(codename),
+	    APT_FIELD(version),
+	    APT_FIELD(origin),
+	    APT_FIELD(label),
+	    APT_FIELD(site));
+
+struct Hook::Version
+{
+   unsigned int id;
+   std::string version;
+   std::string architecture;
+   signed short pin;
+   std::vector<Origin> origins;
+};
+
+APT_REFLECT(Hook::Version,
+	    APT_FIELD(id),
+	    APT_FIELD(version),
+	    APT_FIELD(architecture),
+	    APT_FIELD(pin),
+	    APT_FIELD(origins));
+
+struct Hook::Versions
+{
+   std::optional<Version> candidate;
+   std::optional<Version> install;
+   std::optional<Version> current;
+};
+
+APT_REFLECT(Hook::Versions,
+	    APT_FIELD(candidate),
+	    APT_FIELD(install),
+	    APT_FIELD(current));
+
+struct Hook::Package
+{
+   unsigned int id;
+   std::string name;
+   std::string architecture;
+   std::string_view mode;
+   bool automatic;
+   Versions versions;
+};
+
+APT_REFLECT(Hook::Package,
+	    APT_FIELD(id),
+	    APT_FIELD(name),
+	    APT_FIELD(architecture),
+	    APT_FIELD(mode),
+	    APT_FIELD(automatic),
+	    APT_FIELD(versions));
+
+struct Hook::Notification
+{
+   struct Params
+   {
+      std::optional<std::string> command;
+      std::optional<std::vector<std::string>> searchTerms;
+      std::vector<std::string> unknownPackages;
+      std::vector<Package> packages;
+   };
+
+   std::string_view jsonRPC = "2.0";
+   std::string method;
+   Params params;
+};
+
+APT_REFLECT(Hook::Notification::Params,
+	    APT_FIELD(command),
+	    APT_FIELD(searchTerms, "search-terms"),
+	    APT_FIELD(unknownPackages, "unknown-packages"),
+	    APT_FIELD(packages));
+APT_REFLECT(Hook::Notification,
+	    APT_FIELD(jsonRPC, "jsonrpc"),
+	    APT_FIELD(method),
+	    APT_FIELD(params));
+
+struct Hook::Hello
+{
+   struct Params
+   {
+      struct Option
+      {
+	 std::string name;
+	 std::string value;
+      };
+
+      std::vector<std::string_view> versions = {"0.1", "0.2"};
+      std::vector<Option> options;
+   };
+   struct Reply
+   {
+      std::string_view jsonRPC;
+      std::optional<int> id;
+      struct Result
+      {
+	 std::string_view version;
+      };
+      std::optional<Result> result;
+   };
+
+   std::string_view jsonRPC = "2.0";
+   std::string_view method = "org.debian.apt.hooks.hello";
+   unsigned id = 0;
+   Params params;
+};
+
+APT_REFLECT(Hook::Hello::Params::Option, APT_FIELD(name), APT_FIELD(value));
+APT_REFLECT(Hook::Hello::Params, APT_FIELD(versions), APT_FIELD(options));
+APT_REFLECT(Hook::Hello::Reply::Result, APT_FIELD(version));
+APT_REFLECT(Hook::Hello::Reply,
+	    APT_FIELD(jsonRPC, "jsonrpc"),
+	    APT_FIELD(id),
+	    APT_FIELD(result));
+APT_REFLECT(Hook::Hello,
+	    APT_FIELD(jsonRPC, "jsonrpc"),
+	    APT_FIELD(method),
+	    APT_FIELD(id),
+	    APT_FIELD(params));
+
+struct Hook::Bye
+{
+   struct Params
+   {
+   };
+
+   std::string_view jsonRPC = "2.0";
+   std::string_view method = "org.debian.apt.hooks.bye";
+   Params params;
+};
+
+APT_REFLECT(Hook::Bye::Params);
+APT_REFLECT(Hook::Bye,
+	    APT_FIELD(jsonRPC, "jsonrpc"),
+	    APT_FIELD(method),
+	    APT_FIELD(params));
+
+/** Build the origin object for a VerFileIterator. */
+static Hook::Origin verFileToHook(pkgCache::VerFileIterator const &vf)
+{
+   auto pf = vf.File();
+   auto rf = pf.ReleaseFile();
+   Hook::Origin origin;
+
+   if (not rf.end())
+   {
       if (rf->Archive != 0)
-	 writer.name("archive").value(rf.Archive());
+	 origin.archive = rf.Archive();
       if (rf->Codename != 0)
-	 writer.name("codename").value(rf.Codename());
+	 origin.codename = rf.Codename();
       if (rf->Version != 0)
-	 writer.name("version").value(rf.Version());
+	 origin.version = rf.Version();
       if (rf->Origin != 0)
-	 writer.name("origin").value(rf.Origin());
+	 origin.origin = rf.Origin();
       if (rf->Label != 0)
-	 writer.name("label").value(rf.Label());
+	 origin.label = rf.Label();
       if (rf->Site != 0)
-	 writer.name("site").value(rf.Site());
+	 origin.site = rf.Site();
    }
-
-   writer.endObject();
+   return origin;
 }
 
-/**
- * @brief Write a VerIterator to a JsonWriter
- */
-static void verIterToJson(JsonWriter &writer, CacheFile &Cache, pkgCache::VerIterator const &Ver)
+/** Build the version object for a VerIterator. */
+static Hook::Version verIterToHook(CacheFile &Cache, pkgCache::VerIterator const &Ver)
 {
-   writer.beginObject();
-   writer.name("id").value(Ver->ID);
-   writer.name("version").value(Ver.VerStr());
-   writer.name("architecture").value(Ver.Arch());
-   writer.name("pin").value(Cache->GetPolicy().GetPriority(Ver));
+   Hook::Version version;
+   version.id = Ver->ID;
+   version.version = Ver.VerStr();
+   version.architecture = Ver.Arch();
+   version.pin = Cache->GetPolicy().GetPriority(Ver);
 
-   writer.name("origins");
-   writer.beginArray();
-   for (auto vf = Ver.FileList(); !vf.end(); vf++)
+   for (auto vf = Ver.FileList(); not vf.end(); ++vf)
       if ((vf.File()->Flags & pkgCache::Flag::NotSource) == 0)
-         verFiletoJson(writer, Cache, vf);
-   writer.endArray();
-
-   writer.endObject();
+	 version.origins.push_back(verFileToHook(vf));
+   return version;
 }
 
 /**
@@ -90,35 +245,27 @@ static void DpkgChrootDirectory()
       _exit(100);
 }
 
-/**
- * @brief Send a notification to the hook's stream
- */
-static void NotifyHook(std::ostream &os, std::string const &method, const char **FileList, CacheFile &Cache, std::set<std::string> const &UnknownPackages, int hookVersion)
+/** Build and serialize a notification for the hook's stream. */
+static std::string NotifyHook(std::string const &method, const char **FileList, CacheFile &Cache, std::set<std::string> const &UnknownPackages, int hookVersion)
 {
    SortedPackageUniverse Universe(Cache);
-   JsonWriter jsonWriter{os};
 
-   jsonWriter.beginObject();
+   Hook::Notification notification;
+   notification.method = method;
+   auto &params = notification.params;
 
-   jsonWriter.name("jsonrpc").value("2.0");
-   jsonWriter.name("method").value(method);
-
-   /* Build params */
-   jsonWriter.name("params").beginObject();
    if (FileList != nullptr)
    {
-      jsonWriter.name("command").value(FileList[0]);
-      jsonWriter.name("search-terms").beginArray();
-      for (int i = 1; FileList[i] != NULL; i++)
-	 jsonWriter.value(FileList[i]);
-      jsonWriter.endArray();
+      if (FileList[0] != nullptr)
+	 params.command = FileList[0];
+      params.searchTerms.emplace();
+      for (int i = 1; FileList[i] != nullptr; ++i)
+	 params.searchTerms->emplace_back(FileList[i]);
    }
-   jsonWriter.name("unknown-packages").beginArray();
-   for (auto const &PkgName : UnknownPackages)
-      jsonWriter.value(PkgName);
-   jsonWriter.endArray();
 
-   jsonWriter.name("packages").beginArray();
+   for (auto const &packageName : UnknownPackages)
+      params.unknownPackages.push_back(packageName);
+
    for (auto const &Pkg : Universe)
    {
       switch (Cache[Pkg].Mode)
@@ -130,99 +277,82 @@ static void NotifyHook(std::ostream &os, std::string const &method, const char *
 	 continue;
       }
 
-      jsonWriter.beginObject();
-
-      jsonWriter.name("id").value(Pkg->ID);
-      jsonWriter.name("name").value(Pkg.Name());
-      jsonWriter.name("architecture").value(Pkg.Arch());
+      Hook::Package package;
+      package.id = Pkg->ID;
+      package.name = Pkg.Name();
+      package.architecture = Pkg.Arch();
 
       switch (Cache[Pkg].Mode)
       {
       case pkgDepCache::ModeInstall:
 	 if (Pkg->CurrentVer != 0 && Cache[Pkg].Upgrade() && hookVersion >= 0x020)
-	    jsonWriter.name("mode").value("upgrade");
+	    package.mode = "upgrade";
 	 else if (Pkg->CurrentVer != 0 && Cache[Pkg].Downgrade() && hookVersion >= 0x020)
-	    jsonWriter.name("mode").value("downgrade");
+	    package.mode = "downgrade";
 	 else if (Pkg->CurrentVer != 0 && Cache[Pkg].ReInstall() && hookVersion >= 0x020)
-	    jsonWriter.name("mode").value("reinstall");
+	    package.mode = "reinstall";
 	 else
-	    jsonWriter.name("mode").value("install");
+	    package.mode = "install";
 	 break;
       case pkgDepCache::ModeDelete:
-	 jsonWriter.name("mode").value(Cache[Pkg].Purge() ? "purge" : "deinstall");
+	 package.mode = Cache[Pkg].Purge() ? "purge" : "deinstall";
 	 break;
       default:
-	 continue;
+	 std::unreachable();
       }
-      jsonWriter.name("automatic").value(bool(Cache[Pkg].Flags & pkgCache::Flag::Auto));
-
-      jsonWriter.name("versions").beginObject();
+      package.automatic = (Cache[Pkg].Flags & pkgCache::Flag::Auto) != 0;
 
       if (Cache[Pkg].CandidateVer != nullptr)
-	 verIterToJson(jsonWriter.name("candidate"), Cache, Cache[Pkg].CandidateVerIter(Cache));
+	 package.versions.candidate = verIterToHook(Cache, Cache[Pkg].CandidateVerIter(Cache));
       if (Cache[Pkg].InstallVer != nullptr)
-	 verIterToJson(jsonWriter.name("install"), Cache, Cache[Pkg].InstVerIter(Cache));
+	 package.versions.install = verIterToHook(Cache, Cache[Pkg].InstVerIter(Cache));
       if (Pkg->CurrentVer != 0)
-	 verIterToJson(jsonWriter.name("current"), Cache, Pkg.CurrentVer());
-
-      jsonWriter.endObject();
-
-      jsonWriter.endObject();
+	 package.versions.current = verIterToHook(Cache, Pkg.CurrentVer());
+      params.packages.push_back(std::move(package));
    }
 
-   jsonWriter.endArray();  // packages
-   jsonWriter.endObject(); // params
-   jsonWriter.endObject(); // main
+   return JSON::Value::encode(notification).value().stringify();
 }
 
-static JsonWriter &BuildOptionsArray(JsonWriter &writer)
+static std::vector<Hook::Hello::Params::Option> BuildOptions()
 {
+   std::vector<Hook::Hello::Params::Option> options;
    const Configuration::Item *Top = _config->Tree(nullptr);
-   if (Top == 0)
-      return writer.beginArray().endArray();
+   if (Top == nullptr)
+      return options;
 
-   writer.beginArray();
    do
    {
       if (not Top->Value.empty())
-	 writer.beginObject().name("name").value(Top->FullTag()).name("value").value(Top->Value).endObject();
-      if (Top->Child != 0)
+	 options.push_back(Hook::Hello::Params::Option{Top->FullTag(), Top->Value});
+      if (Top->Child != nullptr)
       {
 	 Top = Top->Child;
 	 continue;
       }
 
-      while (Top != 0 && Top->Next == 0)
+      while (Top != nullptr && Top->Next == nullptr)
 	 Top = Top->Parent;
-      if (Top != 0)
+      if (Top != nullptr)
 	 Top = Top->Next;
 
-   } while (Top != 0);
+   } while (Top != nullptr);
 
-   writer.endArray();
-
-   return writer;
+   return options;
 }
 
-/// @brief Build the hello handshake message for 0.1 protocol
+/// Build the hello handshake message for the 0.1 protocol.
 static std::string BuildHelloMessage()
 {
-   std::stringstream Hello;
-   auto writer = JsonWriter(Hello).beginObject().name("jsonrpc").value("2.0").name("method").value("org.debian.apt.hooks.hello").name("id").value(0).name("params").beginObject().name("versions").beginArray().value("0.1").value("0.2").endArray().name("options");
-
-   BuildOptionsArray(writer);
-   writer.endObject().endObject();
-
-   return Hello.str();
+   Hook::Hello hello;
+   hello.params.options = BuildOptions();
+   return JSON::Value::encode(hello).value().stringify();
 }
 
-/// @brief Build the bye notification for 0.1 protocol
+/// Build the bye notification for the 0.1 protocol.
 static std::string BuildByeMessage()
 {
-   std::stringstream Bye;
-   JsonWriter(Bye).beginObject().name("jsonrpc").value("2.0").name("method").value("org.debian.apt.hooks.bye").name("params").beginObject().endObject().endObject();
-
-   return Bye.str();
+   return JSON::Value::encode(Hook::Bye{}).value().stringify();
 }
 
 /// @brief Run the Json hook processes in the given option.
@@ -250,9 +380,12 @@ bool RunJsonHook(std::string const &option, std::string const &method, const cha
    sighandler_t old_sigpipe = signal(SIGPIPE, SIG_IGN);
    sighandler_t old_sigint = signal(SIGINT, SIG_IGN);
    sighandler_t old_sigquit = signal(SIGQUIT, SIG_IGN);
+   DEFER([&] {
+      signal(SIGINT, old_sigint);
+      signal(SIGPIPE, old_sigpipe);
+      signal(SIGQUIT, old_sigquit); });
 
-   unsigned int Count = 1;
-   for (; Opts != 0; Opts = Opts->Next, Count++)
+   for (; Opts != 0; Opts = Opts->Next)
    {
       if (Opts->Value.empty() == true)
 	 continue;
@@ -303,19 +436,28 @@ bool RunJsonHook(std::string const &option, std::string const &method, const cha
 	 execv(Args[0], (char **)Args);
 	 _exit(100);
       }
+      bool processWaited = false;
+      DEFER([&] {
+         if (not processWaited)
+            ExecWait(Process, Opts->Value.c_str()); });
       close(Pipes[0]);
       FILE *F = fdopen(Pipes[1], "w+");
       if (F == 0)
       {
+	 close(Pipes[1]);
 	 result = _error->Errno("fdopen", "Failed to open new FD");
 	 break;
       }
 
+      DEFER([&] {
+         if (F != nullptr)
+            fclose(F); });
       fwrite(HelloData.data(), HelloData.size(), 1, F);
       fwrite("\n\n", 2, 1, F);
       fflush(F);
 
       char *line = nullptr;
+      DEFER([&] { free(line); });
       size_t linesize = 0;
       ssize_t size = getline(&line, &linesize, F);
 
@@ -325,24 +467,29 @@ bool RunJsonHook(std::string const &option, std::string const &method, const cha
 	    _error->Error("Could not read response to hello message from hook %s: %s", Opts->Value.c_str(), strerror(errno));
 	 goto out;
       }
-      else if (strstr(line, "error") != nullptr)
       {
-	 _error->Error("Hook %s reported an error during hello: %s", Opts->Value.c_str(), line);
-	 goto out;
-      }
+	 auto responseObj = JSON::Value::parse(std::string_view(line, static_cast<std::size_t>(size)));
+	 if (not responseObj)
+	 {
+	    _error->Error("Could not parse response to hello message from hook %s: %s", Opts->Value.c_str(), responseObj.error().message.c_str());
+	    goto out;
+	 }
+	 auto response = responseObj->get<Hook::Hello::Reply>();
+	 if (not response || not response->result)
+	 {
+	    _error->Error("Hook %s reported an error during hello: %s", Opts->Value.c_str(), line);
+	    goto out;
+	 }
 
-      if (strstr(line, "\"0.1\""))
-      {
-	 hookVersion = 0x010;
-      }
-      else if (strstr(line, "\"0.2\""))
-      {
-	 hookVersion = 0x020;
-      }
-      else
-      {
-	 _error->Error("Unknown hook version in handshake from hook %s: %s", Opts->Value.c_str(), line);
-	 goto out;
+	 if (response->result->version == "0.1")
+	    hookVersion = 0x010;
+	 else if (response->result->version == "0.2")
+	    hookVersion = 0x020;
+	 else
+	 {
+	    _error->Error("Unknown hook version in handshake from hook %s: %s", Opts->Value.c_str(), line);
+	    goto out;
+	 }
       }
 
       size = getline(&line, &linesize, F);
@@ -360,10 +507,7 @@ bool RunJsonHook(std::string const &option, std::string const &method, const cha
 	 std::string &data = notifications[hookVersion];
 	 if (data.empty())
 	 {
-	    std::stringstream ss;
-	    NotifyHook(ss, method, FileList, Cache, UnknownPackages, hookVersion);
-	    ;
-	    data = ss.str();
+	    data = NotifyHook(method, FileList, Cache, UnknownPackages, hookVersion);
 	 }
 	 fwrite(data.data(), data.size(), 1, F);
 	 fwrite("\n\n", 2, 1, F);
@@ -373,17 +517,16 @@ bool RunJsonHook(std::string const &option, std::string const &method, const cha
       fwrite("\n\n", 2, 1, F);
    out:
       fclose(F);
+      F = nullptr;
       // Clean up the sub process
-      if (ExecWait(Process, Opts->Value.c_str()) == false)
+      const bool waitResult = ExecWait(Process, Opts->Value.c_str());
+      processWaited = true;
+      if (waitResult == false)
       {
 	 result = _error->Error("Failure running hook %s", Opts->Value.c_str());
 	 break;
       }
-
    }
-   signal(SIGINT, old_sigint);
-   signal(SIGPIPE, old_sigpipe);
-   signal(SIGQUIT, old_sigquit);
 
    return result;
 }
